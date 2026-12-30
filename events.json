@@ -1,0 +1,18 @@
+const BACKUP_EVENTS = [
+  {id:1,name:"Hack Night",category:"Tech",date:"2027-01-15",venue:"Lab Block",seats:40},
+  {id:2,name:"Open Mic Evening",category:"Arts",date:"2027-01-22",venue:"Amphitheatre",seats:80},
+  {id:3,name:"Futsal Cup",category:"Sports",date:"2027-02-05",venue:"Sports Complex",seats:24},
+  {id:4,name:"Web Design Workshop",category:"Tech",date:"2027-02-12",venue:"Seminar Hall",seats:30},
+  {id:5,name:"Photography Walk",category:"Arts",date:"2027-02-20",venue:"Main Gate",seats:15},
+  {id:6,name:"Campus 5K Run",category:"Sports",date:"2027-03-06",venue:"Athletics Track",seats:100}
+];
+
+async function getEvents() {
+  try {
+    const res = await fetch('events.json');
+    if (!res.ok) throw new Error(res.status);
+    return await res.json();
+  } catch {
+    return BACKUP_EVENTS; // used when events.json cannot be loaded
+  }
+}

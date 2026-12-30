@@ -1,0 +1,15 @@
+:root{--ink:#0f3d3e;--gold:#f2b705;--mist:#f1f6f5}
+body{background:var(--mist);color:var(--ink)}
+h1,h2,.brand{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800}
+.top{background:var(--ink)}
+.brand{color:var(--gold);font-size:1.4rem;text-decoration:none}
+.nav-link{color:#fff}
+.nav-link.active,.nav-link:hover{color:var(--gold)}
+.nav-link.active{text-decoration:underline;text-underline-offset:6px}
+/* Ticket-stub card */
+.ticket{display:flex;height:100%;background:#fff;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.stub{background:var(--gold);border-right:2px dashed var(--ink);padding:1rem;min-width:5.5rem;text-align:center;font-weight:700}
+.stub strong{display:block;font-size:2rem}
+.info{padding:1rem;flex:1}
+.btn-pass{background:var(--ink);color:#fff}
+.btn-pass:hover,.btn-pass:focus-visible{background:var(--gold);color:var(--ink)}

@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Events | Campus Pass</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
 <link href="styles.css" rel="stylesheet">
 </head>
-<body>
-<header class="top"><div class="container d-flex flex-wrap justify-content-between py-2">
+<body data-page="index">
+<header class="top"><div class="container d-flex flex-wrap justify-content-between align-items-center py-2">
 <a class="brand" href="index.html">Campus Pass</a>
 <nav class="nav">
-<a class="nav-link active" href="index.html">Events</a>
+<a class="nav-link active" aria-current="page" href="index.html">Events</a>
 <a class="nav-link" href="register.html">Book a seat</a>
 <a class="nav-link" href="bookings.html">My bookings</a>
 <a class="nav-link" href="contact.html">About and contact</a>
@@ -19,33 +20,17 @@
 </div></header>
 <main class="container py-4">
 <h1>Find your next campus event</h1>
-<label class="form-label" for="search">Search by name or venue</label>
-<input id="search" type="search" class="form-control mb-3">
+<div class="row g-3 mb-3">
+<div class="col-md-6"><label class="form-label" for="search">Search by name or venue</label>
+<input id="search" type="search" class="form-control"></div>
+<div class="col-6 col-md-3"><label class="form-label" for="category">Category</label>
+<select id="category" class="form-select"><option value="">All categories</option><option>Tech</option><option>Arts</option><option>Sports</option></select></div>
+<div class="col-6 col-md-3"><label class="form-label" for="sort">Sort by</label>
+<select id="sort" class="form-select"><option value="date">Date</option><option value="name">Name</option></select></div>
+</div>
 <p id="status" role="status"></p>
 <div id="events" class="row g-3"></div>
 </main>
-<script>
-const events = [
-  ["Hack Night","Lab Block","15 Jan 2027",1],
-  ["Open Mic Evening","Amphitheatre","22 Jan 2027",2],
-  ["Futsal Cup","Sports Complex","5 Feb 2027",3],
-  ["Web Design Workshop","Seminar Hall","12 Feb 2027",4],
-  ["Photography Walk","Main Gate","20 Feb 2027",5],
-  ["Campus 5K Run","Athletics Track","6 Mar 2027",6]
-];
-const search = document.getElementById('search');
-function show() {
-  const q = search.value.trim().toLowerCase();
-  const found = events.filter(e => (e[0] + ' ' + e[1]).toLowerCase().includes(q));
-  document.getElementById('events').innerHTML = found.map(e => `
-    <div class="col-md-4"><div class="ticket"><div class="info">
-      <h2 class="h5">${e[0]}</h2><p>${e[1]}, ${e[2]}</p>
-      <a class="btn btn-pass btn-sm" href="register.html?event=${e[3]}">Book seat</a>
-    </div></div></div>`).join('');
-  document.getElementById('status').textContent = found.length + ' events found';
-}
-search.addEventListener('input', show);
-show();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
